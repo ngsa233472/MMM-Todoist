@@ -595,8 +595,8 @@ Module.register("MMM-Todoist", {
 
 		var button = document.createElement("button");
 		button.className = "todoDeleteButton";
-		button.innerHTML = "&times;";
-		button.title = "Delete task";
+		button.innerHTML = "&nbsp;";
+		button.title = "Mark task as completed";
 		button.setAttribute("aria-label", "Delete task");
 
 		button.addEventListener("click", (event) => {
@@ -691,22 +691,21 @@ Module.register("MMM-Todoist", {
 			
 
 			//Columns
-			divRow.appendChild(this.addPriorityIndicatorCell(item));
-			divRow.appendChild(this.addColumnSpacerCell());
-			divRow.appendChild(this.addTodoTextCell(item));
-			divRow.appendChild(this.addDueDateCell(item));
+divRow.appendChild(this.addDeleteCell(item));
+divRow.appendChild(this.addColumnSpacerCell());
+divRow.appendChild(this.addPriorityIndicatorCell(item));
+divRow.appendChild(this.addColumnSpacerCell());
+divRow.appendChild(this.addTodoTextCell(item));
+divRow.appendChild(this.addDueDateCell(item));
 
-			if (this.config.showProject) {
-				divRow.appendChild(this.addColumnSpacerCell());
-				divRow.appendChild(this.addProjectCell(item));
-			}
+if (this.config.showProject) {
+	divRow.appendChild(this.addColumnSpacerCell());
+	divRow.appendChild(this.addProjectCell(item));
+}
 
-			if (this.config.displayAvatar) {
-				divRow.appendChild(this.addAssigneeAvatorCell(item, collaboratorsMap));
-			}
-
-			divRow.appendChild(this.addColumnSpacerCell());
-			divRow.appendChild(this.addDeleteCell(item));
+if (this.config.displayAvatar) {
+	divRow.appendChild(this.addAssigneeAvatorCell(item, collaboratorsMap));
+}
 
 			divBody.appendChild(divRow);
 		});

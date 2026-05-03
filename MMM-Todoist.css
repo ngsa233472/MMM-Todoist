@@ -47,28 +47,29 @@
 }
 
 .todoDeleteCell {
-	text-align: right;
+	text-align: left;
 	vertical-align: middle;
-	width: 28px;
+	width: 22px;
 }
 
 .todoDeleteButton {
-	background: rgba(255, 255, 255, 0.08);
-	border: 1px solid rgba(255, 255, 255, 0.15);
+	background: transparent;
+	border: 2px solid rgba(255, 255, 255, 0.55);
 	border-radius: 999px;
-	color: rgba(255, 255, 255, 0.8);
-	width: 24px;
-	height: 24px;
-	line-height: 20px;
-	font-size: 18px;
+	color: transparent;
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
 	padding: 0;
 	cursor: pointer;
+	display: inline-block;
+	box-sizing: border-box;
 }
 
 .todoDeleteButton:hover,
 .todoDeleteButton:focus {
-	background: rgba(255, 255, 255, 0.18);
-	color: #fff;
+	background: rgba(255, 255, 255, 0.12);
+	border-color: rgba(255, 255, 255, 0.9);
 	outline: none;
 }
 
