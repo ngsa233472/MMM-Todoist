@@ -46,6 +46,31 @@
     margin-top: 3px;
 }
 
+.todoDeleteCell {
+	text-align: right;
+	vertical-align: middle;
+	width: 28px;
+}
+
+.todoDeleteButton {
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 999px;
+	color: rgba(255, 255, 255, 0.8);
+	width: 24px;
+	height: 24px;
+	line-height: 20px;
+	font-size: 18px;
+	padding: 0;
+	cursor: pointer;
+}
+
+.todoDeleteButton:hover,
+.todoDeleteButton:focus {
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
+	outline: none;
+}
 
 /* .dueDate {
     min-width: 100px;

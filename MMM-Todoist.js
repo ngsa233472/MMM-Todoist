@@ -239,6 +239,8 @@ Module.register("MMM-Todoist", {
 
 			this.loaded = true;
 			this.updateDom(1000);
+		} else if (notification === "TODOIST_TASK_DELETED") {
+			this.sendSocketNotification("FETCH_TODOIST", this.config);
 		} else if (notification === "FETCH_ERROR") {
 			Log.error("Todoist Error. Could not fetch todos: " + payload.error);
 		}
@@ -586,6 +588,34 @@ Module.register("MMM-Todoist", {
 		}
 		return this.createCell(className, innerHTML);
 	},
+
+		addDeleteCell: function(item) {
+		var cell = document.createElement("div");
+		cell.className = "divTableCell todoDeleteCell";
+
+		var button = document.createElement("button");
+		button.className = "todoDeleteButton";
+		button.innerHTML = "&times;";
+		button.title = "Delete task";
+		button.setAttribute("aria-label", "Delete task");
+
+		button.addEventListener("click", (event) => {
+			event.stopPropagation();
+
+			var confirmed = confirm("Delete \"" + (item.content || "this task") + "\"?");
+			if (!confirmed) {
+				return;
+			}
+
+			this.sendSocketNotification("DELETE_TODOIST_TASK", {
+				accessToken: this.config.accessToken,
+				taskId: item.id
+			});
+		});
+
+		cell.appendChild(button);
+		return cell;
+	},
 	addProjectCell: function(item) {
 		var project = this.tasks.projects.find(p => p.id === item.project_id);
 		if (!project) {
@@ -665,13 +695,18 @@ Module.register("MMM-Todoist", {
 			divRow.appendChild(this.addColumnSpacerCell());
 			divRow.appendChild(this.addTodoTextCell(item));
 			divRow.appendChild(this.addDueDateCell(item));
+
 			if (this.config.showProject) {
 				divRow.appendChild(this.addColumnSpacerCell());
 				divRow.appendChild(this.addProjectCell(item));
 			}
+
 			if (this.config.displayAvatar) {
 				divRow.appendChild(this.addAssigneeAvatorCell(item, collaboratorsMap));
 			}
+
+			divRow.appendChild(this.addColumnSpacerCell());
+			divRow.appendChild(this.addDeleteCell(item));
 
 			divBody.appendChild(divRow);
 		});
