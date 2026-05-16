@@ -38,8 +38,8 @@ module.exports = NodeHelper.create({
 			this.fetchTodos();
 		}
 
-		if (notification === "DELETE_TODOIST_TASK") {
-			this.deleteTodo(payload);
+		if (notification === "COMPLETE_TODOIST_TASK") {
+			this.closeTodo(payload);
 		}
 	},
 
@@ -132,7 +132,7 @@ module.exports = NodeHelper.create({
 		});
 	},
 
-	deleteTodo: function(payload) {
+	closeTodo: function(payload) {
 		var self = this;
 
 		if (!axios) {
@@ -144,14 +144,14 @@ module.exports = NodeHelper.create({
 
 		if (!payload || !payload.accessToken || !payload.taskId) {
 			self.sendSocketNotification("FETCH_ERROR", {
-				error: "Missing access token or task ID for delete"
+				error: "Missing access token or task ID for complete"
 			});
 			return;
 		}
 
-		var deleteUrl = "https://api.todoist.com/api/v1/tasks/" + payload.taskId;
+		var closeUrl = "https://api.todoist.com/api/v1/tasks/" + payload.taskId + "/close";
 
-		axios.delete(deleteUrl, {
+		axios.post(closeUrl, {}, {
 			headers: {
 				"Authorization": "Bearer " + payload.accessToken,
 				"Content-Type": "application/json"
@@ -159,23 +159,23 @@ module.exports = NodeHelper.create({
 		})
 		.then(function(response) {
 			if (response.status === 200 || response.status === 204) {
-				self.sendSocketNotification("TODOIST_TASK_DELETED", {
+				self.sendSocketNotification("TODOIST_TASK_COMPLETED", {
 					taskId: payload.taskId
 				});
 			} else {
 				self.sendSocketNotification("FETCH_ERROR", {
-					error: "Unexpected delete response status: " + response.status
+					error: "Unexpected complete response status: " + response.status
 				});
 			}
 		})
 		.catch(function(error) {
-			var errorMessage = "Unknown delete error";
+			var errorMessage = "Unknown complete error";
 			if (error.response) {
-				errorMessage = "Delete API Error: " + error.response.status + " - " + (error.response.data ? JSON.stringify(error.response.data) : error.message);
+				errorMessage = "Complete API Error: " + error.response.status + " - " + (error.response.data ? JSON.stringify(error.response.data) : error.message);
 			} else if (error.request) {
-				errorMessage = "No response from Todoist API during delete: " + error.message;
+				errorMessage = "No response from Todoist API during complete: " + error.message;
 			} else {
-				errorMessage = "Delete request setup error: " + error.message;
+				errorMessage = "Complete request setup error: " + error.message;
 			}
 
 			self.sendSocketNotification("FETCH_ERROR", {
